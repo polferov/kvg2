@@ -29,4 +29,7 @@ if(app.Environment.IsDevelopment())
 
 app.MapEndpoints();
 
+app.UseStaticFiles();
+app.MapFallbackToFile("index.html");
+
 app.Run();
