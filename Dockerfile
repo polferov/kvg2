@@ -26,5 +26,5 @@ WORKDIR /app
 COPY --from=backend-build /app ./
 COPY --from=frontend-build /build/frontend/build wwwroot
 RUN mkdir data
-ENV DOTNET_URLS=http://+:8000
+ENV HTTP_PORTS=8000
 ENTRYPOINT ["dotnet", "Backend.dll"]
