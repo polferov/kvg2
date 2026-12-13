@@ -87,7 +87,6 @@
 </script>
 
 <div bind:this={searchContainer} class="search-container">
-  <input autofocus="true" type="hidden" />
   <input
     type="text"
     class="search-input"
