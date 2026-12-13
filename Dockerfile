@@ -1,4 +1,4 @@
-FROM alpine/git AS GETHASH
+FROM alpine/git AS get-hash
 WORKDIR /app
 COPY .git .git
 RUN git rev-parse HEAD > /hash
@@ -7,24 +7,24 @@ FROM node:alpine AS frontend-build
 WORKDIR /build/frontend
 COPY frontend/package.json .
 RUN npm i
-COPY --from=GETHASH /hash /hash
-COPY types.ts ..
+COPY --from=get-hash /hash /hash
 COPY frontend/ ./
 RUN sed -i "s/::COMMIT::/$(cat /hash)/g" src/routes/settings/+page.svelte
 RUN sed -i "s/::DATE::/$(date)/g" src/routes/settings/+page.svelte
 RUN npm run build
 
-FROM lukechannings/deno as backend-build
-WORKDIR /app
-COPY deps.ts .
-RUN deno cache deps.ts
-COPY . .
-RUN deno bundle main.ts server.js
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS backend-build
+WORKDIR /source
+COPY Backend/Backend.csproj Backend/Backend.csproj
+WORKDIR /source/Backend
+RUN dotnet restore
+COPY Backend .
+RUN dotnet publish -c release -o /app
 
-FROM lukechannings/deno AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
-COPY --from=frontend-build /build/frontend/build static
-COPY --from=backend-build /app/server.js .
-COPY entrypoint.sh .
-RUN chmod +x entrypoint.sh
-ENTRYPOINT [ "./entrypoint.sh" ]
+COPY --from=backend-build /app ./
+COPY --from=frontend-build /build/frontend/build wwwroot
+RUN mkdir data
+ENV HTTP_PORTS=8000
+ENTRYPOINT ["dotnet", "Backend.dll"]

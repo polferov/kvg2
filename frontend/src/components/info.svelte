@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Info } from "../../../types";
+  import type { Info } from "../common/types";
   import InfoItem from "./infoItem.svelte";
   export let info: Info;
 </script>
