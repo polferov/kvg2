@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { InfoItem as InfoItemType } from "../../../types";
+  import type { InfoItem as InfoItemType } from "../common/types";
   import { getTagsOf, showTimeInMinutesEnabled } from "../common/storage";
   export let item: InfoItemType;
   $: tags = getTagsOf(item.patternText);

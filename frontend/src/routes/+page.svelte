@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Info as InfoType, Stop } from "../../../types";
+  import type { Info as InfoType, Stop } from "../common/types";
   import { getInfo } from "../common/api";
   import Info from "../components/info.svelte";
   import Search from "../components/search.svelte";

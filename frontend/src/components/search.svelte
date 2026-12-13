@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Stop } from "../../../types";
+  import type { Stop } from "../common/types";
   import { getStops, tryAddStop } from "../common/api";
   import {
     cacheStops,
