@@ -1,4 +1,4 @@
-import type { AddStopsResult, Info, Stop } from '../../../types.ts'
+import type { AddStopsResult, Info, Stop } from './types.ts'
 
 
 // deno-lint-ignore no-explicit-any

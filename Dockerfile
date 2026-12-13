@@ -8,7 +8,6 @@ WORKDIR /build/frontend
 COPY frontend/package.json .
 RUN npm i
 COPY --from=get-hash /hash /hash
-COPY types.ts ..
 COPY frontend/ ./
 RUN sed -i "s/::COMMIT::/$(cat /hash)/g" src/routes/settings/+page.svelte
 RUN sed -i "s/::DATE::/$(date)/g" src/routes/settings/+page.svelte
